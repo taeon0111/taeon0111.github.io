@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>김태연 | Infrastructure &amp; System Engineer</title>
+<meta content="방송·미디어 인프라를 3년간 구축·운영해 온 시스템 엔지니어 김태연의 포트폴리오. KBS 지역총국 풀파일 시스템 전환, 스토리지·네트워크 운영, 장애 대응, 운영 자동화." name="description"/>
+<meta content="김태연" name="author"/>
+<meta content="profile" property="og:type"/>
+<meta content="김태연 | Infrastructure &amp; System Engineer" property="og:title"/>
+<meta content="방송·미디어 인프라 3년, KBS 풀파일 시스템 전환과 스토리지·네트워크 운영, 장애 대응 경험을 정리한 포트폴리오." property="og:description"/>
+<meta content="ko_KR" property="og:locale"/>
+<meta content="light dark" name="color-scheme"/>
+<style>
+  :root {
+    --bg: #F6F7F9;
+    --surface: #FFFFFF;
+    --surface-2: #F1F3F6;
+    --text: #14171B;
+    --muted: #5B6572;
+    --line: #E2E6EC;
+    --accent: #1B64DA;
+    --accent-text: #1B64DA;
+    --accent-soft: #E9F0FC;
+    --on-accent: #FFFFFF;
+    --nav-bg: rgba(246, 247, 249, 0.82);
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.05);
+    --glow-1: rgba(27, 100, 218, 0.10);
+    --glow-2: rgba(14, 124, 123, 0.08);
+    --font-sans: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont,
+                 "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo,
+                 Consolas, "Liberation Mono", monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B0E12;
+      --surface: #12171D;
+      --surface-2: #171E26;
+      --text: #E8ECF1;
+      --muted: #98A4B2;
+      --line: #232B36;
+      --accent: #6EA8FF;
+      --accent-text: #8CBBFF;
+      --accent-soft: #16243A;
+      --on-accent: #06101F;
+      --nav-bg: rgba(11, 14, 18, 0.80);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px rgba(0, 0, 0, 0.28);
+      --glow-1: rgba(110, 168, 255, 0.14);
+      --glow-2: rgba(64, 199, 190, 0.09);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  h1, h2, h3, h4 { margin: 0; line-height: 1.3; letter-spacing: -0.02em; }
+  p, ul, ol { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  a { color: var(--accent-text); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible, .btn:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px;
+  }
+  strong { font-weight: 700; }
+
+  .skip {
+    position: absolute; left: -9999px; top: 0;
+    padding: 10px 16px; background: var(--accent); color: var(--on-accent);
+    border-radius: 0 0 8px 0; z-index: 100; font-size: 14px; font-weight: 600;
+  }
+  .skip:focus { left: 0; }
+
+  .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  .mono { font-family: var(--font-mono); }
+
+  /* ── 상단 내비게이션 ───────────────────────────── */
+  .nav {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--nav-bg);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; height: 56px;
+  }
+  .nav-brand {
+    display: inline-flex; align-items: baseline; gap: 8px;
+    font-weight: 700; font-size: 15px; color: var(--text); white-space: nowrap;
+  }
+  .nav-brand span {
+    font-family: var(--font-mono); font-weight: 500; font-size: 10.5px;
+    letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 2px;
+    overflow-x: auto; scrollbar-width: none;
+    margin-left: auto;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a {
+    display: inline-block; padding: 6px 10px; border-radius: 8px;
+    font-size: 13.5px; font-weight: 500; color: var(--muted); white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--text); background: var(--surface-2); text-decoration: none; }
+
+  /* ── Hero ─────────────────────────────────────── */
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero::before, .hero::after {
+    content: ""; position: absolute; border-radius: 50%;
+    pointer-events: none; filter: blur(4px);
+  }
+  .hero::before {
+    width: 620px; height: 620px; right: -220px; top: -300px;
+    background: radial-gradient(circle at center, var(--glow-1), transparent 68%);
+  }
+  .hero::after {
+    width: 520px; height: 520px; left: -200px; bottom: -320px;
+    background: radial-gradient(circle at center, var(--glow-2), transparent 70%);
+  }
+  .hero-inner { position: relative; z-index: 1; padding: 76px 0 68px; }
+
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 11.5px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-text);
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(42px, 8vw, 68px);
+    font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;
+  }
+  .hero .role {
+    margin-top: 12px;
+    font-family: var(--font-mono); font-weight: 600;
+    font-size: clamp(14px, 2.6vw, 18px);
+    letter-spacing: 0.01em; color: var(--accent-text);
+  }
+  .hero .lead {
+    max-width: 660px; margin-top: 22px;
+    font-size: 16.5px; color: var(--muted);
+  }
+  .hero .lead strong { color: var(--text); font-weight: 600; }
+
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .facts li {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--surface); font-size: 13px; color: var(--muted);
+  }
+  .facts li b { color: var(--text); font-weight: 600; }
+
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 18px; border-radius: 10px; border: 1px solid transparent;
+    font-family: inherit; font-size: 14.5px; font-weight: 600; line-height: 1.4;
+    cursor: pointer; transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+  .btn:hover { text-decoration: none; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { opacity: 0.9; }
+  .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent-text); }
+  .btn svg { width: 16px; height: 16px; flex: none; }
+
+  /* ── 섹션 공통 ────────────────────────────────── */
+  section.block { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  section.block:last-of-type { border-bottom: 0; }
+
+  .section-head { max-width: 700px; margin-bottom: 28px; }
+  .kicker {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text);
+    margin-bottom: 10px;
+  }
+  .section-head h2 {
+    font-size: clamp(24px, 4vw, 31px); font-weight: 800; letter-spacing: -0.03em;
+  }
+  .section-head .desc { margin-top: 10px; color: var(--muted); font-size: 15.5px; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+
+  /* ── 핵심 역량 ────────────────────────────────── */
+  .skills-grid {
+    display: grid; gap: 14px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 600px) {
+    .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .skill { padding: 22px 20px 20px; }
+  .skill-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .skill-icon {
+    display: grid; place-items: center; flex: none;
+    width: 34px; height: 34px; border-radius: 9px;
+    background: var(--accent-soft); color: var(--accent-text);
+  }
+  .skill-icon svg { width: 18px; height: 18px; }
+  .skill h3 { font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .tags li {
+    padding: 3px 9px; border-radius: 6px; background: var(--surface-2);
+    border: 1px solid var(--line);
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .skill p { font-size: 13.8px; color: var(--muted); line-height: 1.65; }
+
+  /* ── 프로젝트 ─────────────────────────────────── */
+  .projects { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) {
+    .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .project { display: flex; flex-direction: column; padding: 24px 22px 20px; }
+  .project-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 6px; }
+  .project-idx {
+    flex: none; font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+    color: var(--accent-text); padding-top: 4px; letter-spacing: 0.04em;
+  }
+  .project h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; }
+  .project .meta {
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+    margin-top: 5px; letter-spacing: -0.01em;
+  }
+  .project ul { margin: 12px 0 0; }
+  .project li {
+    position: relative; padding-left: 14px; margin-bottom: 7px;
+    font-size: 13.8px; color: var(--muted); line-height: 1.68;
+  }
+  .project li::before {
+    content: ""; position: absolute; left: 0; top: 0.68em;
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--accent); opacity: 0.55;
+  }
+  .project li strong { color: var(--text); font-weight: 600; }
+  .project .tags { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
+
+  /* ── 경력 타임라인 ────────────────────────────── */
+  .total {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    margin-bottom: 26px; padding: 8px 14px; border-radius: 10px;
+    background: var(--accent-soft); color: var(--accent-text);
+    font-family: var(--font-mono); font-size: 12.5px; font-weight: 500;
+  }
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ""; position: absolute; left: 7px; top: 8px; bottom: 26px;
+    width: 2px; background: var(--line); border-radius: 2px;
+  }
+  .timeline > li { position: relative; padding: 0 0 30px 34px; }
+  .timeline > li:last-child { padding-bottom: 0; }
+  .timeline > li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--surface); border: 2px solid var(--line);
+  }
+  .timeline > li.current::before {
+    border-color: var(--accent); background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .tl-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+  .tl-head h3 { font-size: 17.5px; font-weight: 700; letter-spacing: -0.02em; }
+  .tl-period {
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+    letter-spacing: -0.01em;
+  }
+  .tl-role { font-size: 13.8px; color: var(--accent-text); font-weight: 600; margin-top: 3px; }
+  .tl-desc { font-size: 14px; color: var(--muted); margin-top: 7px; max-width: 680px; }
+  .tl-note {
+    display: inline-block; margin-top: 9px; padding: 2px 9px; border-radius: 6px;
+    background: var(--surface-2); border: 1px solid var(--line);
+    font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+  }
+
+  /* ── 자격 · 학력 ──────────────────────────────── */
+  .split { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) {
+    .split { grid-template-columns: 1.35fr 1fr; align-items: start; }
+  }
+  .panel { padding: 24px 22px; }
+  .panel h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .panel > .sub {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 16px;
+  }
+  .cert-list li {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 6px 14px; padding: 11px 0; border-bottom: 1px solid var(--line);
+  }
+  .cert-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .cert-list li:first-child { padding-top: 0; }
+  .cert-name { font-size: 14.5px; font-weight: 600; }
+  .cert-org { display: block; font-size: 12.5px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+  .cert-date {
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    white-space: nowrap;
+  }
+  .edu-school { font-size: 16.5px; font-weight: 700; letter-spacing: -0.02em; }
+  .edu-major { font-size: 13.8px; color: var(--muted); margin-top: 4px; }
+  .edu-meta {
+    margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 6px 18px;
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+  }
+  .edu-meta span { display: inline-flex; gap: 6px; }
+  .edu-meta b { color: var(--text); font-weight: 500; }
+
+  /* ── Footer ──────────────────────────────────── */
+  footer { border-top: 1px solid var(--line); padding: 34px 0 44px; }
+  .foot-inner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px;
+  }
+  .foot-name { font-size: 14.5px; font-weight: 700; }
+  .foot-name span {
+    font-family: var(--font-mono); font-weight: 400; font-size: 11.5px;
+    color: var(--muted); margin-left: 8px;
+  }
+  .foot-meta { font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; }
+
+  /* ── 모바일 ──────────────────────────────────── */
+  @media (max-width: 640px) {
+    .container { padding: 0 18px; }
+    .hero-inner { padding: 56px 0 52px; }
+    section.block { padding: 48px 0; }
+    .nav-brand span { display: none; }
+    .skill { padding: 20px 18px; }
+    .project { padding: 22px 18px; }
+    .panel { padding: 22px 18px; }
+    .nav-links a { padding: 6px 8px; font-size: 13px; }
+  }
+
+  /* ── 인쇄 ────────────────────────────────────── */
+  @media print {
+    @page { margin: 14mm 12mm; }
+    :root {
+      --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F4F5F7;
+      --text: #111111; --muted: #444444; --line: #D6D9DE;
+      --accent: #1B64DA; --accent-text: #1B64DA; --accent-soft: #EDF3FC;
+      --shadow: none; --nav-bg: #FFFFFF;
+    }
+    html { scroll-behavior: auto; }
+    body { font-size: 10.5pt; background: #FFFFFF; color: #111111; }
+    .nav, .skip, .hero-actions { display: none !important; }
+    .hero { border-bottom: 1px solid #D6D9DE; }
+    .hero::before, .hero::after { display: none; }
+    .hero-inner { padding: 0 0 18pt; }
+    section.block { padding: 16pt 0; }
+    .card, .project, .panel, .skill { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
+    .projects { display: block; }
+    .project { margin-bottom: 10pt; }
+    a { color: #111111; }
+  }
+
+.hero .lead h2{font-size:clamp(24px,4vw,36px);color:var(--text);margin-bottom:14px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:660px;margin-top:28px}.metrics div{padding:15px;border:1px solid var(--line);background:var(--surface);border-radius:12px}.metrics b{display:block;font-size:30px;color:var(--accent-text)}.metrics span,.location{font-size:13px;color:var(--muted)}.location{margin-top:14px}.learning{padding:22px;margin-top:16px}.learning .tags{margin-top:12px}.learning p,.summary{color:var(--muted);margin:12px 0;font-size:15px}.featured{grid-column:1/-1;border-top:3px solid var(--accent)}.featured h3{font-size:24px}.techline{font-size:12px;color:var(--muted);margin:8px 0 16px}.detail{font-weight:600;font-size:14px;margin-top:auto}.case-body{max-width:800px;margin:auto;padding:48px 24px}.case-body h1{font-size:clamp(28px,5vw,42px);margin:16px 0}.case-body section{margin:28px 0;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.case-body h2{font-size:20px;margin-bottom:12px}.case-body p{margin:8px 0}.case-body ol{list-style:decimal;padding-left:22px}.diagram{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px 0}.diagram div{border:1px solid var(--line);background:var(--accent-soft);padding:12px;text-align:center;border-radius:8px;width:min(100%,420px)}.diagram span{color:var(--muted)}@media(max-width:480px){.metrics div{padding:10px}.metrics b{font-size:24px}.metrics span{font-size:11px}}@media print{.case-body section{break-inside:avoid}.detail{color:#111}}</style>
+<style> .case-details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.case-details summary{cursor:pointer;color:var(--accent-text);font-weight:600;font-size:14px}.case-content{padding-top:8px}.case-part{margin:12px 0}.case-part h4{font-size:14px;margin-bottom:4px}.case-part p,.case-part li{font-size:14px;line-height:1.65}.case-part ol{padding-left:22px;list-style:decimal}.projects{align-items:start}.case-details:target{scroll-margin-top:90px}@media print{@page{size:A4;margin:12mm} .case-details summary,.print-btn{display:none!important}.case-details:not([open])>.case-content{display:block!important;content-visibility:visible!important}.project{break-inside:auto;page-break-inside:auto}.case-part{break-inside:avoid}.case-part h4{break-after:avoid}.case-part p,.case-part li{font-size:10pt}.case-details{padding-top:4px}.case-part{margin:7px 0}.projects{display:block!important} }</style></head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+<header class="nav">
+<div class="container nav-inner">
+<a class="nav-brand" href="#top">김태연 <span>Infra / SE</span></a>
+<nav aria-label="페이지 섹션" class="nav-links"><a href="#skills">기술</a><a href="#projects">실무 프로젝트</a><a href="#labs">개인 프로젝트</a><a href="#notes">기술 노트</a><a href="#career">경력</a><a href="#certs">자격·학력</a></nav>
+</div>
+</header>
+<main id="main">
+<!-- Hero -->
+<section aria-labelledby="hero-title" class="hero" id="top">
+<div class="container hero-inner">
+<p class="eyebrow">IT Infrastructure Portfolio</p>
+<h1 id="hero-title">김태연</h1>
+<p class="role">Infrastructure &amp; System Engineer</p>
+<div class="lead"><h2>안정적인 인프라를 구축하고,<br/>기술로 운영 효율을 높입니다.</h2><p>방송·미디어 인프라 구축 및 운영 경력 3년. 서버·엔터프라이즈 스토리지·네트워크 이중화와 데이터 마이그레이션 경험을 기반으로 클라우드 및 인프라 자동화 영역으로 전문성을 확장하고 있습니다.</p></div>
+<div class="metrics"><div><b>3년</b><span>인프라 실무</span></div><div><b>4곳</b><span>지역총국 전환</span></div><div><b>3종</b><span>NAS · SAN · DAS</span></div></div><p class="location">부산·경남 / 서울 근무 가능</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#projects">대표 프로젝트 보기 →</a>
+<a class="btn btn-ghost" href="mailto:fhwm3303@naver.com">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="14" rx="2.5" width="18" x="3" y="5"></rect>
+<path d="M3.6 6.6 12 13l8.4-6.4"></path>
+</svg>
+          이메일 보내기
+        </a>
+<button class="btn btn-ghost print-btn" hidden="" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M7 9V4h10v5"></path>
+<rect height="7" rx="2" width="16" x="4" y="9"></rect>
+<path d="M7 14h10v6H7z"></path>
+</svg>
+          인쇄 · PDF 저장
+        </button>
+</div>
+</div>
+</section>
+<!-- 핵심 역량 -->
+<section aria-labelledby="skills-title" class="block" id="skills">
+<div class="container">
+<div class="section-head">
+<p class="kicker">Core Competencies</p>
+<h2 id="skills-title">핵심 역량</h2>
+<p class="desc">방송 정보시스템 현장에서 실제로 다뤄 온 서버·스토리지·네트워크와 운영 자동화 범위입니다.</p>
+</div>
+<div class="skills-grid">
+<article class="card skill">
+<div class="skill-top">
+<span class="skill-icon">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="6" rx="1.6" width="18" x="3" y="4"></rect>
+<rect height="6" rx="1.6" width="18" x="3" y="14"></rect>
+<path d="M7 7h.01M7 17h.01"></path>
+</svg>
+</span>
+<h3>OS / Server</h3>
+</div>
+<ul class="tags"><li>CentOS</li><li>Windows Server</li><li>macOS</li><li>Dell iDRAC</li><li>Hardware RAID</li><li>SSH · RDP</li></ul>
+<p>물리 서버 구축, OS 설치, 시스템 자원 및 서비스 관리, 로그 분석과 백업·복원.</p>
+</article>
+<article class="card skill">
+<div class="skill-top">
+<span class="skill-icon">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<ellipse cx="12" cy="6" rx="8" ry="3"></ellipse>
+<path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"></path>
+<path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path>
+</svg>
+</span>
+<h3>Storage</h3>
+</div>
+<ul class="tags"><li>Hitachi</li><li>QNAP</li><li>EMC Isilon</li><li>NAS · SAN · DAS</li><li>RAID</li><li>Failover</li></ul>
+<p>RAID·볼륨·권한 관리, 디스크 교체, 업체 협업 Failover 검증. LUN 생성 및 서버 할당 경험.</p>
+</article>
+<article class="card skill">
+<div class="skill-top">
+<span class="skill-icon">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<circle cx="6" cy="6" r="2.4"></circle>
+<circle cx="18" cy="6" r="2.4"></circle>
+<circle cx="12" cy="18" r="2.4"></circle>
+<path d="M8.4 6h7.2M7.2 8.2l3.6 7.6M16.8 8.2l-3.6 7.6"></path>
+</svg>
+</span>
+<h3>Network &amp; Troubleshooting</h3>
+</div>
+<ul class="tags"><li>NIC Teaming</li><li>Fibre Channel</li><li>NFS · SMB</li><li>TCP/IP</li></ul>
+<p>네트워크 설정, 케이블 분리 장애 전환 검증 및 연결 장애 진단.</p>
+</article>
+<article class="card skill">
+<div class="skill-top">
+<span class="skill-icon">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="16" rx="2.2" width="18" x="3" y="4"></rect>
+<path d="M7.5 9.5 10 12l-2.5 2.5M12.5 15h4"></path>
+</svg>
+</span>
+<h3>Operations &amp; Automation</h3>
+</div>
+<ul class="tags"><li>Batch Script</li><li>Shell Script</li><li>SyncBackPro</li><li>AI-assisted Scripting</li></ul>
+<p>파일 이전·백업 자동화, PC 설정 스크립트 검증·배포, 문서화 및 고객 교육.</p>
+</article>
+</div><div class="card learning"><h3>교육 및 개인 역량</h3><ul class="tags"><li>Python</li><li>SQL</li><li>Data Analysis</li><li>AI-assisted Development</li><li>HTML</li><li>VMware ESXi</li><li>VirtualBox</li><li>VMware Workstation</li><li>Docker</li><li>tcpdump</li><li>Wireshark</li></ul><p>교육 및 개인 프로젝트에서 활용한 기술입니다.</p></div>
+</div>
+</section>
+<!-- 프로젝트 -->
+<section aria-labelledby="projects-title" class="block" id="projects">
+<div class="container">
+<div class="section-head">
+<p class="kicker">Key Projects &amp; Problem Solving</p>
+<h2 id="projects-title">주요 프로젝트와 문제 해결</h2>
+<p class="desc">실제 고객 환경에서 수행한 구축·운영 업무와 문제 해결 사례입니다.</p>
+</div>
+<div class="projects"><article class="card project"><p class="kicker">CASE 01</p><h3>KBS 풀파일 시스템 전환</h3><p class="meta">맑은기술 · 실무 사례</p><p class="summary">창원·대구·광주·전주 지역총국 전환 및 운영 지원.</p><p class="techline">QNAP NAS · SyncBackPro</p><details class="case-details" id="case-kbs"><summary>상세 사례 보기</summary><div class="case-content"><div class="case-part"><h4>배경</h4><p>기존 스토리지에서 신규 QNAP NAS로 데이터 이전.</p></div><div class="case-part"><h4>사전 검증</h4><p>Backup·Mirror·Synchronize 방식 비교, 스케줄 자동 실행, Simulated Run, 삭제·덮어쓰기 조건 및 제외 필터 테스트.</p></div><div class="case-part"><h4>이전 및 검증</h4><p>전체 복사 후 신규·변경 파일 추가 복사, 작업 로그와 실패 파일 확인, 원본·대상 데이터 비교.</p></div><div class="case-part"><h4>담당 범위</h4><p>하드웨어 납품 및 초기 설정, 서버·스토리지 구축, 사용자 교육 및 운영 지원.</p></div></div></details></article><article class="card project"><p class="kicker">CASE 02</p><h3>스토리지 구축 및 고가용성 검증</h3><p class="meta">맑은기술 · 실무 사례</p><p class="summary">스토리지 초기 설정부터 장애 전환 검증까지.</p><p class="techline">RAID · LUN · Multipath · Failover</p><details class="case-details" id="case-availability"><summary>상세 사례 보기</summary><div class="case-content"><div class="case-part"><h4>구축 및 운영</h4><p>RAID 초기 구성, 볼륨·공유 폴더 생성, 접근 권한 설정, 용량·성능 모니터링.</p></div><div class="case-part"><h4>장애 대응</h4><p>디스크 교체 및 Rebuild 확인, 펌웨어 업데이트, 장애 로그 분석.</p></div><div class="case-part"><h4>협업 검증</h4><p>스토리지 업체 엔지니어와 컨트롤러 Failover 테스트 및 전환 중 서비스·데이터 접근 확인.</p></div><div class="case-part"><h4>스토리지 리소스 관리</h4><p>기술 문서를 활용한 LUN 생성 및 서버 할당, Multipath 관련 운영 경험.</p></div></div></details></article><article class="card project"><p class="kicker">CASE 03</p><h3>서버 인프라 구축 및 운영</h3><p class="meta">맑은기술 · 실무 사례</p><p class="summary">물리 서버 구축, OS 설정 및 시스템 운영.</p><p class="techline">CentOS · Windows Server · Dell iDRAC</p><details class="case-details" id="case-server"><summary>상세 사례 보기</summary><div class="case-content"><div class="case-part"><h4>구축</h4><p>랙 장착, 케이블 연결, BIOS·UEFI, 하드웨어 RAID, CentOS·Windows Server·macOS 설치, 드라이버 업데이트.</p></div><div class="case-part"><h4>Linux 운영</h4><p>SSH, chmod·chown, ps·kill, top·free, df·du, 파티션·파일시스템, fstab, systemctl·service, yum·rpm, crontab, 시스템 로그.</p></div><div class="case-part"><h4>Windows 운영</h4><p>계정·권한, 서비스, 이벤트 뷰어, 작업 스케줄러, 디스크·볼륨, 패치, RDP, NTFS, Active Directory 관련 경험.</p></div><div class="case-part"><h4>유지보수</h4><p>Dell iDRAC, OS 이미지 및 설정 백업·복원, 하드웨어 진단 및 메모리·디스크·전원 부품 교체, 펌웨어 업데이트, 서비스 복구.</p></div></div></details></article><article class="card project"><p class="kicker">CASE 04</p><h3>네트워크 구성 및 이중화</h3><p class="meta">맑은기술 · 실무 사례</p><p class="summary">연결 설정, 장애 전환 및 네트워크 진단.</p><p class="techline">NIC Teaming · FC SAN · NFS · SMB</p><details class="case-details" id="case-network"><summary>상세 사례 보기</summary><div class="case-content"><div class="case-part"><h4>설정</h4><p>IP·Subnet Mask·Gateway·DNS, 고정 IP, 인터페이스, 방화벽·서비스 포트 설정.</p></div><div class="case-part"><h4>이중화</h4><p>Windows NIC Teaming 구성, 케이블 분리 후 장애 전환 및 서비스 연결 확인.</p></div><div class="case-part"><h4>스토리지 연결</h4><p>광케이블·SFP 연결 및 교체, Fibre Channel SAN 연결, NFS 마운트 및 SMB/CIFS 연결.</p></div><div class="case-part"><h4>진단</h4><p>ping·traceroute·netstat·ss, 대역폭 확인, IP 충돌 및 케이블·포트·NIC 장애 확인.</p></div></div></details></article><article class="card project"><p class="kicker">CASE 05</p><h3>업무 환경 설정 자동화</h3><p class="meta">맑은기술 · 실무 사례</p><p class="summary">영상편집 PC 설정 자동화 및 사용자 교육.</p><p class="techline">Batch Script · Windows · macOS</p><details class="case-details" id="case-automation"><summary>상세 사례 보기</summary><div class="case-content"><div class="case-part"><h4>요구사항</h4><p>고객 요청에 따른 Windows 시작 프로그램 및 macOS 로그인 항목 제어, 애플리케이션 자동 실행 설정.</p></div><div class="case-part"><h4>구현</h4><p>Windows Batch Script 작성, AI 활용 스크립트 작성·수정 및 기존 스크립트 분석.</p></div><div class="case-part"><h4>검증 및 적용</h4><p>테스트 PC 사전 검증, 권한별 동작 확인, 재부팅 테스트, 오류 수정 및 여러 대의 PC 적용.</p></div><div class="case-part"><h4>인수인계</h4><p>스크립트 및 설정 방법 문서화, 고객 대상 사용 방법 교육.</p></div><div class="case-part"><h4>기타 자동화</h4><p>파일 복사·백업 자동화, 서버 부팅 시 서비스 자동 실행 설정.</p></div></div></details></article><article class="card project"><p class="kicker">CASE 06</p><h3>장애 대응 및 서비스 연속성 관리</h3><p class="meta">맑은기술 · 실무 사례</p><p class="summary">원격·현장 장애 대응 및 예방 점검.</p><p class="techline">Troubleshooting · Incident Management</p><details class="case-details" id="case-incident"><summary>상세 사례 보기</summary><div class="case-content"><div class="case-part"><h4>장애 범위</h4><p>RAID Degraded, 컨트롤러, 스토리지 연결·용량·성능·권한 장애, 서버 부팅·OS·하드웨어·자원 장애, 애플리케이션 로그, 네트워크 연결·IP 충돌·속도 저하.</p></div><div class="case-part"><h4>제주 고객사 사례</h4><p>저녁 시간에 단종 장비 장애로 즉시 방문이 어려운 상황에서 유통업체 재고와 대여 가능 여부를 확인하고 대체 장비를 확보해 우선 발송.</p></div><div class="case-part"><h4>운영 절차</h4><p>원격 및 현장 대응, 제조사 협업, 긴급 교체, 복구 후 정상 동작 검증, 조치 문서화 및 고객 설명.</p></div><div class="case-part"><h4>예방 관리</h4><p>정기 점검 중 잠재 장애 발견, 재발 방지 설정 변경, 방송 제작·송출 영향을 고려한 일정 조율.</p></div></div></details></article></div>
+</div>
+</section>
+<!-- 경력 -->
+<section class="block" id="labs"><div class="container"><div class="section-head"><p class="kicker">Personal Labs</p><h2>개인 프로젝트</h2><p class="desc">AI를 활용한 개인용 웹 도구 제작 경험입니다.</p></div><div class="projects"><article class="card project"><p class="kicker">PERSONAL TOOLS</p><h3>AI 활용 웹 도구</h3><p class="summary">취업 지원 현황판, 여행 일정, 오픽 연습 등 개인용 HTML 도구를 기획·제작하여 사용.</p><p class="techline">HTML / AI-assisted Development</p></article></div></div></section><section class="block" id="notes"><div class="container"><div class="section-head"><p class="kicker">Technical Notes</p><h2>기술 노트</h2><p class="desc">실무 경험을 바탕으로 정리한 일반적인 운영 점검 절차입니다. 고객사 내부 자료는 포함하지 않습니다.</p></div><div class="card learning"><h3>장애 대응 체크리스트</h3><p>영향 범위 확인 → 서비스 프로세스 및 로그 확인 → 서버 자원·네트워크·스토리지 상태 확인 → 복구 방안 검토 → 정상 동작 확인 및 기록.</p><a class="detail" href="#case-availability">이중화 검증 사례 →</a></div></div></section><section aria-labelledby="career-title" class="block" id="career">
+<div class="container">
+<div class="section-head">
+<p class="kicker">Career Timeline</p>
+<h2 id="career-title">경력 타임라인</h2>
+</div>
+<p class="total">인프라 운영 경력 3년 · 쿠팡 1년 · 총 경력 약 5년</p>
+<ol class="timeline"><li>
+<div class="tl-head">
+<h3>쿠팡</h3>
+<span class="tl-period">2025.03 – 2026.03</span>
+</div>
+<p class="tl-role">CX Audit · 데이터 품질 검수</p>
+<p class="tl-desc">상품 정보·가격 데이터를 운영 정책 기준으로 검수하고, 라벨링 및 품질 점검 업무를 수행.</p>
+<span class="tl-note">경력 1년</span>
+</li>
+<li class="">
+<div class="tl-head">
+<h3>㈜맑은기술</h3>
+<span class="tl-period">2021.04 – 2024.06</span>
+</div>
+<p class="tl-role">인프라사업본부 · 대리 · 시스템 엔지니어(SE)</p>
+<p class="tl-desc">KBS 본사·지역총국 방송 정보시스템 구축·운영·유지보수, 서버·스토리지 구축, 네트워크 이중화 구성, 장애 대응과 현장 기술지원.</p>
+<span class="tl-note">인프라 운영 경력 3년</span>
+</li>
+<li>
+<div class="tl-head">
+<h3>한국해양과학기술원(KIOST)</h3>
+<span class="tl-period">2018.04 – 2018.12</span>
+</div>
+<p class="tl-role">연구원 · 연구보조 및 행정</p>
+<p class="tl-desc">연구 데이터 정리·관리, 연구 문서·보고서 작성 지원, 행정 및 국제협력 업무.</p>
+<span class="tl-note">9개월</span>
+</li>
+</ol>
+</div>
+</section>
+<!-- 자격 · 학력 -->
+<section aria-labelledby="certs-title" class="block" id="certs">
+<div class="container">
+<div class="section-head">
+<p class="kicker">Certifications &amp; Education</p>
+<h2 id="certs-title">자격증 · 학력</h2>
+</div>
+<div class="split">
+<div class="card panel">
+<p class="sub">Certifications</p>
+<h3>자격증</h3>
+<ul class="cert-list" style="margin-top:16px">
+<li>
+<div>
+<span class="cert-name">리눅스마스터 2급</span>
+<span class="cert-org">한국정보통신진흥협회(KAIT)</span>
+</div>
+<span class="cert-date">2021.04.02</span>
+</li>
+<li>
+<div>
+<span class="cert-name">네트워크관리사 2급</span>
+<span class="cert-org">한국정보통신자격협회(ICQA)</span>
+</div>
+<span class="cert-date">2020.12.08</span>
+</li>
+<li>
+<div>
+<span class="cert-name">SQL 개발자(SQLD)</span>
+<span class="cert-org">한국데이터산업진흥원</span>
+</div>
+<span class="cert-date">2024.12.13</span>
+</li>
+<li>
+<div>
+<span class="cert-name">데이터분석 준전문가(ADsP)</span>
+<span class="cert-org">한국데이터산업진흥원</span>
+</div>
+<span class="cert-date">2024.11.29</span>
+</li>
+</ul>
+</div>
+<div class="card panel">
+<p class="sub">Education</p>
+<h3>학력</h3>
+<div style="margin-top:16px">
+<p class="edu-school">부경대학교</p>
+<p class="edu-major">해양바이오신소재 · 4년제 학사 졸업</p>
+<div class="edu-meta">
+<span>기간 <b>2011.03 – 2018.02</b></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="container foot-inner">
+<p class="foot-name">김태연 <span>Infrastructure &amp; System Engineer</span></p>
+<p class="foot-meta">
+<span><a href="mailto:fhwm3303@naver.com">fhwm3303@naver.com</a></span>
+<span>부산·경남 / 서울 가능</span>
+<span class="mono">2026.12</span>
+</p>
+</div>
+</footer>
+<script>
+  document.querySelectorAll('.print-btn').forEach(function (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', function () { window.print(); });
+  });
+</script>
+<script>let printState=[]; window.addEventListener('beforeprint',()=>{printState=[...document.querySelectorAll('.case-details')].map(d=>[d,d.open]);printState.forEach(([d])=>d.open=true)});window.addEventListener('afterprint',()=>{printState.forEach(([d,o])=>d.open=o)});function revealHash(){const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true;}window.addEventListener('hashchange',revealHash);revealHash();</script></body>
+</html>
