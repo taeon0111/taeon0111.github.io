@@ -146,7 +146,7 @@
     width: 520px; height: 520px; left: -200px; bottom: -320px;
     background: radial-gradient(circle at center, var(--glow-2), transparent 70%);
   }
-  .hero-inner { position: relative; z-index: 1; padding: 76px 0 68px; }
+  .hero-inner { position: relative; z-index: 1; padding: 76px 24px 68px; }
 
   .eyebrow {
     font-family: var(--font-mono); font-size: 11.5px; font-weight: 500;
@@ -354,7 +354,7 @@
   /* ── 모바일 ──────────────────────────────────── */
   @media (max-width: 640px) {
     .container { padding: 0 18px; }
-    .hero-inner { padding: 56px 0 52px; }
+    .hero-inner { padding: 56px 18px 52px; }
     section.block { padding: 48px 0; }
     .nav-brand span { display: none; }
     .skill { padding: 20px 18px; }
@@ -389,35 +389,35 @@
 <style> .case-details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.case-details summary{cursor:pointer;color:var(--accent-text);font-weight:600;font-size:14px}.case-content{padding-top:8px}.case-part{margin:12px 0}.case-part h4{font-size:14px;margin-bottom:4px}.case-part p,.case-part li{font-size:14px;line-height:1.65}.case-part ol{padding-left:22px;list-style:decimal}.projects{align-items:start}.case-details:target{scroll-margin-top:90px}@media print{@page{size:A4;margin:12mm} .case-details summary,.print-btn{display:none!important}.case-details:not([open])>.case-content{display:block!important;content-visibility:visible!important}.project{break-inside:auto;page-break-inside:auto}.case-part{break-inside:avoid}.case-part h4{break-after:avoid}.case-part p,.case-part li{font-size:10pt}.case-details{padding-top:4px}.case-part{margin:7px 0}.projects{display:block!important} }</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&amp;display=swap"/><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css"/><style>.hero h1{font-family:Inter,var(--font-sans);font-size:clamp(34px,7.4vw,68px);letter-spacing:-0.045em;font-weight:800}.hero .name-ko{font-family:var(--font-sans);font-weight:600}@media print{.hero h1{font-size:32pt}}</style><style>.profile-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14px;font-weight:600}.profile-links a{color:var(--accent-text)}@media print{.profile-links{display:none}}</style><style>@media screen and (max-width:640px){
 html{scroll-padding-top:96px}
 body{font-size:15px;line-height:1.65}
-.container{padding-inline:18px}
-.nav-inner{height:auto;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:10px 0 8px}
+.container{padding-inline:24px}
+.nav-inner{height:auto;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding-block:12px 10px}
 .nav-brand{font-size:14px;letter-spacing:-0.01em}
 .nav-brand span{display:inline;font-size:10.5px}
-.nav-links{margin:0 -18px;padding:0 18px 2px;width:auto;gap:6px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.nav-links{margin:0 -24px;padding:0 24px 4px;width:auto;gap:6px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
 .nav-links a{font-size:12.5px;padding:6px 11px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid transparent;scroll-snap-align:center}
 .nav-links a.active{background:var(--accent-soft);color:var(--accent-text);border-color:color-mix(in srgb, var(--accent) 28%, transparent);font-weight:700}
 .hero::before{width:340px;height:340px;right:-140px;top:-160px}
 .hero::after{width:280px;height:280px;left:-120px;bottom:-160px}
-.hero-inner{padding:32px 0 34px}
+.hero-inner{padding:40px 24px}
 .hero .eyebrow{font-size:10.5px;margin-bottom:10px;letter-spacing:.14em}
 .hero h1{font-size:clamp(30px,8.8vw,44px);letter-spacing:-.045em;line-height:1.06}
 .hero .role{font-family:var(--font-sans);font-size:13.5px;line-height:1.45;margin-top:8px;overflow-wrap:anywhere}
-.hero .lead{margin-top:18px}
+.hero .lead{margin-top:20px}
 .hero .lead h2{font-size:21px;line-height:1.38;letter-spacing:-.035em;margin-bottom:10px;word-break:keep-all}
 .hero .lead h2 br{display:none}
 .hero .lead p{font-size:14px;line-height:1.7;word-break:keep-all}
-.metrics{gap:0;margin-top:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;grid-template-columns:repeat(3,minmax(0,1fr));box-shadow:var(--shadow)}
+.metrics{gap:0;margin-top:24px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;grid-template-columns:repeat(3,minmax(0,1fr));box-shadow:var(--shadow)}
 .metrics div{border:0;border-radius:0;background:transparent;padding:12px 6px;text-align:center;min-width:0}
 .metrics div+div{border-left:1px solid var(--line)}
 .metrics b{font-size:22px;line-height:1.2}
 .metrics span{font-size:11px;line-height:1.35;display:block;margin-top:2px}
 .location{font-size:12.5px;margin-top:14px}
 .profile-links{font-size:13px;gap:14px;margin-top:8px}
-.hero-actions{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hero-actions{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hero-actions .btn{justify-content:center;font-size:13.5px;padding:11px 12px;min-height:44px;width:100%}
 .hero-actions .btn-primary{grid-column:1 / -1;font-size:14.5px}
 .hero-actions svg{width:15px;height:15px;flex-shrink:0}
-section.block{padding:36px 0}
+section.block{padding:44px 0}
 .section-head{margin-bottom:18px}
 .section-head h2{font-size:23px;letter-spacing:-.035em}
 .section-head .desc{font-size:13.5px;line-height:1.6;margin-top:6px}
@@ -442,7 +442,92 @@ section.block{padding:36px 0}
 .foot-inner{flex-direction:column;align-items:flex-start;gap:10px}
 .foot-meta{overflow-wrap:anywhere;gap:6px 12px}
 .foot-name span{display:block;margin-left:0;margin-top:3px}
-}@media screen and (max-width:350px){.container{padding-inline:14px}.hero-actions{grid-template-columns:1fr}.hero-actions .btn-primary{grid-column:auto}.hero h1{font-size:28px}.metrics span{font-size:10px}}</style></head>
+}@media screen and (max-width:350px){.container{padding-inline:18px}.nav-links{margin:0 -18px;padding:0 18px 4px}.hero-actions{grid-template-columns:1fr}.hero-actions .btn-primary{grid-column:auto}.hero h1{font-size:28px}.metrics span{font-size:10px}}</style><style>
+  /* ── 개인 프로젝트 화면 갤러리 ────────────────── */
+  .projects .labs-card { grid-column: 1 / -1; }
+  .tool-gallery {
+    display: grid; gap: 12px; margin-top: 18px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tool-shot { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .tool-shot-btn {
+    display: block; width: 100%; padding: 0; margin: 0;
+    border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    background: var(--surface-2); line-height: 0; cursor: zoom-in;
+    box-shadow: var(--shadow);
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .tool-shot-btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .tool-shot-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tool-shot-btn img {
+    display: block; width: 100%; height: auto; aspect-ratio: 39 / 68;
+    object-fit: cover; object-position: top center;
+  }
+  .tool-shot figcaption {
+    display: flex; flex-direction: column; gap: 2px;
+    font-size: 12.5px; font-weight: 700; line-height: 1.35; color: var(--text);
+  }
+  .tool-shot figcaption span {
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 400;
+    color: var(--muted); letter-spacing: -0.01em;
+  }
+
+  /* ── 라이트박스 ─────────────────────────────── */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 60;
+    display: grid; place-items: center;
+    padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
+    background: rgba(9, 12, 16, 0.84);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .lightbox[hidden] { display: none; }
+  .lightbox-figure {
+    margin: 0; max-width: 100%; max-height: 100%;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .lightbox img {
+    display: block; width: auto; max-width: min(92vw, 420px);
+    max-height: calc(100vh - 128px); border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); background: #FFFFFF;
+  }
+  .lightbox-cap { font-size: 13px; font-weight: 600; color: #E8ECF1; text-align: center; }
+  .lightbox-close {
+    position: absolute; top: 14px; right: 14px;
+    width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center; cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    background: rgba(20, 25, 32, 0.72); color: #FFFFFF;
+    font-size: 17px; line-height: 1; font-family: inherit;
+  }
+  .lightbox-close:hover { background: rgba(44, 52, 63, 0.92); }
+  .lightbox-close svg { width: 17px; height: 17px; display: block; }
+  body.lightbox-open { overflow: hidden; }
+
+  @media screen and (max-width: 640px) {
+    .tool-gallery { gap: 8px; margin-top: 14px; }
+    .tool-shot { gap: 6px; }
+    .tool-shot-btn { border-radius: 10px; }
+    .tool-shot figcaption { font-size: 11px; letter-spacing: -0.02em; }
+    .tool-shot figcaption span { font-size: 9.5px; }
+    .lightbox { padding: 16px 12px calc(16px + env(safe-area-inset-bottom)); }
+    .lightbox img { max-height: calc(100vh - 116px); border-radius: 14px; }
+    .lightbox-close { top: 10px; right: 10px; width: 38px; height: 38px; }
+  }
+  @media screen and (max-width: 380px) {
+    .tool-shot figcaption span { display: none; }
+  }
+
+  @media print {
+    .projects .labs-card { break-inside: avoid; page-break-inside: avoid; }
+    .tool-gallery { gap: 8pt; margin-top: 8pt; }
+    .tool-shot-btn { box-shadow: none; border: 1px solid #C8CDD4; break-inside: avoid; }
+    .tool-shot-btn img { aspect-ratio: auto; height: 78mm; object-fit: cover; object-position: top center; }
+    .tool-shot figcaption { font-size: 8.5pt; }
+    .tool-shot figcaption span { display: none; }
+    .lightbox { display: none !important; }
+  }
+</style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
 <header class="nav">
@@ -458,7 +543,7 @@ section.block{padding:36px 0}
 <p class="eyebrow">IT Infrastructure Portfolio</p>
 <h1 id="hero-title">TAEYEON KIM</h1>
 <p class="role"><span class="name-ko">김태연</span> · Infrastructure &amp; System Engineer</p>
-<div class="lead"><h2>안정적인 인프라를 구축하고,<br/>기술로 운영 효율을 높입니다.</h2><p>방송·미디어 인프라 구축 및 운영 경력 3년. 서버·엔터프라이즈 스토리지·네트워크 이중화와 데이터 마이그레이션 경험을 기반으로 클라우드 및 인프라 자동화 영역으로 전문성을 확장하고 있습니다.</p></div>
+<div class="lead"><h2>안정적인 인프라를 구축하고, <br/>기술로 운영 효율을 높입니다.</h2><p>방송·미디어 인프라 구축 및 운영 경력 3년. 서버·엔터프라이즈 스토리지·네트워크 이중화와 데이터 마이그레이션 경험을 기반으로 클라우드 및 인프라 자동화 영역으로 전문성을 확장하고 있습니다.</p></div>
 <div class="metrics"><div><b>3년</b><span>인프라 실무</span></div><div><b>4곳</b><span>지역총국 전환</span></div><div><b>3종</b><span>NAS · SAN · DAS</span></div></div><p class="location">부산·경남 / 서울 근무 가능</p><p class="profile-links"><a href="https://www.linkedin.com/in/taeyeon-kim-infra/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/taeon0111" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
 <div class="hero-actions"><a class="btn btn-primary" href="#projects">대표 프로젝트 보기 →</a>
 <a class="btn btn-ghost" href="mailto:fhwm3303@naver.com">
@@ -559,7 +644,26 @@ section.block{padding:36px 0}
 </div>
 </section>
 <!-- 경력 -->
-<section class="block" id="labs"><div class="container"><div class="section-head"><p class="kicker">Personal Labs</p><h2>개인 프로젝트</h2><p class="desc">AI를 활용한 개인용 웹 도구 제작 경험입니다.</p></div><div class="projects"><article class="card project"><p class="kicker">PERSONAL TOOLS</p><h3>AI 활용 웹 도구</h3><p class="summary">취업 지원 현황판, 여행 일정 관리, 오픽 연습 도구를 HTML 기반으로 기획·제작했습니다. 지원 정보와 일정을 한곳에서 확인하고 반복적인 학습 자료를 정리할 수 있도록 화면과 기능을 구성했습니다. AI를 활용해 코드 작성 및 수정, 사용 흐름 개선을 진행했습니다.</p><p class="techline">HTML / AI-assisted Development</p></article></div></div></section><section class="block" id="notes"><div class="container"><div class="section-head"><p class="kicker">Technical Notes</p><h2>기술 노트</h2><p class="desc">실무 경험을 바탕으로 정리한 일반적인 운영 점검 절차입니다. 고객사 내부 자료는 포함하지 않습니다.</p></div><div class="card learning"><h3>장애 대응 체크리스트</h3><p>영향 범위 확인 → 서비스 프로세스 및 로그 확인 → 서버 자원·네트워크·스토리지 상태 확인 → 복구 방안 검토 → 정상 동작 확인 및 기록.</p><a class="detail" href="#case-availability">이중화 검증 사례 →</a></div></div></section><section aria-labelledby="career-title" class="block" id="career">
+<section class="block" id="labs"><div class="container"><div class="section-head"><p class="kicker">Personal Labs</p><h2>개인 프로젝트</h2><p class="desc">AI를 활용한 개인용 웹 도구 제작 경험입니다.</p></div><div class="projects"><article class="card project labs-card"><p class="kicker">PERSONAL TOOLS</p><h3>AI 활용 웹 도구</h3><p class="summary">취업 지원 현황판, 여행 일정 관리, 오픽 연습 도구를 HTML 기반으로 기획·제작했습니다. 지원 정보와 일정을 한곳에서 확인하고 반복적인 학습 자료를 정리할 수 있도록 화면과 기능을 구성했습니다. AI를 활용해 코드 작성 및 수정, 사용 흐름 개선을 진행했습니다.</p><p class="techline">HTML / AI-assisted Development</p><div class="tool-gallery" aria-label="개인용 웹 도구 화면">
+<figure class="tool-shot">
+<button class="tool-shot-btn" data-caption="취업 지원 현황판 — 공고·마감·진행 상태를 한 화면에서 관리" data-full="assets/tool-job-board.webp" type="button">
+<img alt="취업 지원 현황판 화면 — 접수중·마감임박·지원완료 지표와 공고 카드 목록" decoding="async" height="1360" loading="lazy" src="assets/tool-job-board.webp" width="780"/>
+</button>
+<figcaption>취업 지원 현황판<span>공고·마감 관리</span></figcaption>
+</figure>
+<figure class="tool-shot">
+<button class="tool-shot-btn" data-caption="대마도 여행 패스 — 일정·버스 시각·지출을 한 화면에서 관리" data-full="assets/tool-tsushima-trip.webp" type="button">
+<img alt="대마도 여행 패스 화면 — 승선권 요약과 탑승 버스 카운트다운" decoding="async" height="1360" loading="lazy" src="assets/tool-tsushima-trip.webp" width="780"/>
+</button>
+<figcaption>대마도 여행 패스<span>일정·지출 관리</span></figcaption>
+</figure>
+<figure class="tool-shot">
+<button class="tool-shot-btn" data-caption="오픽 모의고사 부스 — 서베이 선택부터 15문항 모의고사까지" data-full="assets/tool-opic-booth.webp" type="button">
+<img alt="오픽 모의고사 부스 화면 — 배경 서베이 선택 항목" decoding="async" height="1360" loading="lazy" src="assets/tool-opic-booth.webp" width="780"/>
+</button>
+<figcaption>오픽 모의고사 부스<span>말하기 연습</span></figcaption>
+</figure>
+</div></article></div></div></section><section class="block" id="notes"><div class="container"><div class="section-head"><p class="kicker">Technical Notes</p><h2>기술 노트</h2><p class="desc">실무 경험을 바탕으로 정리한 일반적인 운영 점검 절차입니다. 고객사 내부 자료는 포함하지 않습니다.</p></div><div class="card learning"><h3>장애 대응 체크리스트</h3><p>영향 범위 확인 → 서비스 프로세스 및 로그 확인 → 서버 자원·네트워크·스토리지 상태 확인 → 복구 방안 검토 → 정상 동작 확인 및 기록.</p><a class="detail" href="#case-availability">이중화 검증 사례 →</a></div></div></section><section aria-labelledby="career-title" class="block" id="career">
 <div class="container">
 <div class="section-head">
 <p class="kicker">Career Timeline</p>
@@ -663,6 +767,56 @@ section.block{padding:36px 0}
 </p>
 </div>
 </footer>
+<div aria-label="도구 화면 크게 보기" aria-modal="true" class="lightbox" hidden="" id="toolLightbox" role="dialog">
+<button aria-label="닫기" class="lightbox-close" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"></path></svg>
+</button>
+<figure class="lightbox-figure">
+<img alt="" id="lightboxImg" src=""/>
+<figcaption class="lightbox-cap" id="lightboxCap"></figcaption>
+</figure>
+</div>
+<script>
+  (function () {
+    var box = document.getElementById('toolLightbox');
+    if (!box) return;
+    var img = document.getElementById('lightboxImg');
+    var cap = document.getElementById('lightboxCap');
+    var closeBtn = box.querySelector('.lightbox-close');
+    var lastFocus = null;
+
+    function open(btn) {
+      lastFocus = btn;
+      var thumb = btn.querySelector('img');
+      img.src = btn.getAttribute('data-full');
+      img.alt = thumb ? thumb.alt : '';
+      cap.textContent = btn.getAttribute('data-caption') || '';
+      box.hidden = false;
+      document.body.classList.add('lightbox-open');
+      closeBtn.focus();
+    }
+
+    function close() {
+      if (box.hidden) return;
+      box.hidden = true;
+      document.body.classList.remove('lightbox-open');
+      img.removeAttribute('src');
+      if (lastFocus) lastFocus.focus();
+    }
+
+    document.querySelectorAll('.tool-shot-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () { open(btn); });
+    });
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) {
+      if (e.target === closeBtn || e.target === img) return;
+      close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' || e.key === 'Esc') close();
+    });
+  })();
+</script>
 <script>
   document.querySelectorAll('.print-btn').forEach(function (btn) {
     btn.hidden = false;
